@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday 🎂</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            background: #1a1a4e;
+        }
+        /* ========== SCREENS ========== */
+        
+        .screen {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s ease;
+            flex-direction: column;
+        }
+        
+        .screen.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        /* ========== SCREEN 1 - CAKE ========== */
+        
+        #screen1 {
+            background: linear-gradient(160deg, #1a1a6e 0%, #2d2d9f 50%, #1a1a6e 100%);
+        }
+        
+        .mountains {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 200px;
+        }
+        
+        .mountain {
+            position: absolute;
+            bottom: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+        }
+        
+        .m1 {
+            border-width: 0 80px 140px 80px;
+            border-color: transparent transparent #2233aa transparent;
+            left: -20px;
+        }
+        
+        .m2 {
+            border-width: 0 100px 170px 100px;
+            border-color: transparent transparent #1d2d99 transparent;
+            left: 80px;
+        }
+        
+        .m3 {
+            border-width: 0 90px 150px 90px;
+            border-color: transparent transparent #253aad transparent;
+            left: 220px;
+        }
+        
+        .m4 {
+            border-width: 0 80px 130px 80px;
+            border-color: transparent transparent #2233aa transparent;
+            right: 80px;
+        }
+        
+        .m5 {
+            border-width: 0 100px 160px 100px;
+            border-color: transparent transparent #1d2d99 transparent;
+            right: -10px;
+        }
+        
+        .card1 {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 36px 32px;
+            text-align: center;
+            width: 300px;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
+        }
+        /* corner brackets */
+        
+        .card1::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 22px;
+            height: 22px;
+            border-top: 3px solid rgba(255, 255, 255, 0.5);
+            border-left: 3px solid rgba(255, 255, 255, 0.5);
+            border-radius: 4px 0 0 0;
+        }
+        
+        .card1::after {
+            content: '';
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 22px;
+            height: 22px;
+            border-bottom: 3px solid rgba(255, 255, 255, 0.5);
+            border-right: 3px solid rgba(255, 255, 255, 0.5);
+            border-radius: 0 0 4px 0;
+        }
+        
+        .wish-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 26px;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+        /* CAKE SVG */
+        
+        .cake-wrap {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 16px;
+        }
+        
+        .cake-svg {
+            width: 140px;
+            height: 140px;
+        }
+        /* FLAME */
+        
+        .flame-wrap {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .flame {
+            width: 14px;
+            height: 22px;
+            background: radial-gradient(ellipse at 50% 80%, #ffdd00, #ff8c00, transparent);
+            border-radius: 50% 50% 30% 30%;
+            animation: flicker 0.4s ease-in-out infinite alternate;
+            transform-origin: bottom center;
+            filter: drop-shadow(0 0 6px #ffaa00);
+        }
+        
+        .flame.blown-out {
+            display: none;
+        }
+        
+        @keyframes flicker {
+            0% {
+                transform: scaleX(1) scaleY(1) rotate(-2deg);
+            }
+            100% {
+                transform: scaleX(0.85) scaleY(1.1) rotate(2deg);
+            }
+        }
+        
+        .candle-body {
+            width: 8px;
+            height: 18px;
+            background: linear-gradient(to bottom, #ffe066, #ffd000);
+            border-radius: 3px 3px 0 0;
+        }
+        
+        .wish-text {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+        
+        .blow-btn {
+            background: linear-gradient(135deg, #c9b4f0, #c7218f);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 32px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            cursor: poin ter;
+            width: 100%;
+            letter-spacing: 0.5px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(167, 139, 224, 0.4);
+        }
+        
+        .blow-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(167, 139, 224, 0.6);
+        }
+        
+        .blow-btn:active {
+            transform: scale(0.97);
+        }
+        /* poof particles */
+        
+        .poof {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            pointer-events: none;
+            display: none;
+        }
+        
+        .poof.show {
+            display: block;
+        }
+        
+        .poof span {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            animation: poofAnim 0.6s ease-out forwards;
+        }
+        
+        @keyframes poofAnim {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0.2);
+            }
+        }
+        /* ========== SCREEN 2 - GIF ========== */
+        
+        #screen2 {
+            background: linear-gradient(160deg, #1a1a6e 0%, #2d2d9f 50%, #1a1a6e 100%);
+        }
+        
+        .card2 {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 36px 28px;
+            text-align: center;
+            width: 300px;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card2::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 22px;
+            height: 22px;
+            border-top: 3px solid rgba(255, 255, 255, 0.5);
+            border-left: 3px solid rgba(255, 255, 255, 0.5);
+            border-radius: 4px 0 0 0;
+        }
+        
+        .card2::after {
+            content: '';
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 22px;
+            height: 22px;
+            border-bottom: 3px solid rgba(255, 255, 255, 0.5);
+            border-right: 3px solid rgba(255, 255, 255, 0.5);
+            border-radius: 0 0 4px 0;
+        }
+        
+        .gif-area {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 20px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            animation: bounce 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes bounce {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .gif-caption {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .next-btn {
+            background: linear-gradient(135deg, #6d62b6, #5739ef96);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 32px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(167, 139, 224, 0.4);
+        }
+        
+        .next-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .next-btn:active {
+            transform: scale(0.97);
+        }
+        /* ========== SCREEN 3 - SURPRISE GIFT ========== */
+        
+        #screen3 {
+            background: linear-gradient(160deg, #fff0f5, #ffe4ef);
+        }
+        
+        .floating-hat {
+            position: absolute;
+            font-size: 40px;
+            animation: floatAround linear infinite;
+            opacity: 0.5;
+            pointer-events: none;
+            user-select: none;
+        }
+        
+        @keyframes floatAround {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-15px) rotate(5deg);
+            }
+            50% {
+                transform: translateY(0) rotate(0deg);
+            }
+            75% {
+                transform: translateY(15px) rotate(-5deg);
+            }
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+        }
+        
+        .surprise-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 30px;
+            color: #d63a6a;
+            margin-bottom: 24px;
+            text-align: center;
+            filter: drop-shadow(0 2px 8px rgba(214, 58, 106, 0.3));
+        }
+        
+        .gift-emoji {
+            font-size: 100px;
+            display: block;
+            text-align: center;
+            margin-bottom: 20px;
+            animation: giftPulse 2s ease-in-out infinite;
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        @keyframes giftPulse {
+            0%,
+            100% {
+                transform: scale(1) rotate(-3deg);
+            }
+            50% {
+                transform: scale(1.1) rotate(3deg);
+            }
+        }
+        
+        .surprise-sub {
+            text-align: center;
+            color: #888;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+            padding: 0 20px;
+        }
+        
+        .open-gift-btn {
+            background: l inear-gradient(135deg, #f875a0, #e0437b);
+            border: none;
+            border-radius: 50px;
+            padding: 14px 40px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            color: #da1111;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+            box-shadow: 0 6px 20px rgba(248, 117, 160, 0.5);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .open-gift-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 28px rgba(248, 117, 160, 0.7);
+        }
+        
+        .open-gift-btn:active {
+            transform: scale(0.96);
+        }
+        /* ========== SCREEN 4 - I WISH YOU ========== */
+        
+        #screen4 {
+            background: linear-gradient(160deg, #fff0f5, #ffe4ef);
+        }
+        
+        .wish-you-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 34px;
+            color: #d63a6a;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        
+        .arrows-wrap {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .arrow-down {
+            width: 0;
+            height: 0;
+            border-left: 14px solid transparent;
+            border-right: 14px solid transparent;
+            border-top: 22px solid #d63a6a;
+            animation: arrowBounce 0.8s ease-in-out infinite;
+        }
+        
+        .arrow-down:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+        
+        .arrow-down:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+        
+        @keyframes arrowBounce {
+            0%,
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(8px);
+                opacity: 0.5;
+            }
+        }
+        
+        .special-text {
+            color: #999;
+            font-size: 16px;
+            margin-bottom: 28px;
+            font-style: italic;
+        }
+        
+        .final-btn {
+            background: linear-gradient(135deg, #f875a0, #e0437b);
+            border: none;
+            border-radius: 50px;
+            padding: 14px 40px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            color: #fff;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+            box-shadow: 0 6px 20px rgba(248, 117, 160, 0.5);
+            transition: transform 0.2s;
+        }
+        
+        .final-btn:hover {
+            transform: translateY(-3px);
+        }
+        /* ========== SCREEN 5 - SPECIAL MESSAGE ========== */
+        
+        #screen5 {
+            background: linear-gradient(160deg, #fff0f5, #ffe4ef);
+        }
+        
+        .msg-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 26px;
+            color: #d63a6a;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .envelope-icon {
+            font-size: 80px;
+            display: block;
+            text-align: center;
+            margin-bottom: 20px;
+            animation: envWobble 2s ease-in-out infinite;
+        }
+        
+        @keyframes envWobble {
+            0%,
+            100% {
+                transform: rotate(-5deg);
+            }
+            50% {
+                transform: rotate(5deg);
+            }
+        }
+        
+        .message-btn {
+            background: linear-gradient(135deg, #f875a0, #e0437b);
+            border: none;
+            border-radius: 50px;
+            padding: 13px 36px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            color: #fff;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto 14px;
+            box-shadow: 0 6px 20px rgba(248, 117, 160, 0.5);
+            transition: transform 0.2s;
+        }
+        
+        .message-btn:hover {
+            transform: translateY(-2px);
+        }
+        /* ========== SCREEN 6 - FINAL MESSAGE ========== */
+        
+        #screen6 {
+            background: linear-gradient(160deg, #1a1a6e 0%, #2d2d9f 50%, #1a1a6e 100%);
+            padding: 20px;
+        }
+        
+        .msg-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 32px 28px;
+            text-align: center;
+            width: 320px;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+        }
+        
+        .msg-card::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 22px;
+            height: 22px;
+            border-top: 3px solid rgba(255, 255, 255, 0.5);
+            border-left: 3px solid rgba(255, 255, 255, 0.5);
+            border-radius: 4px 0 0 0;
+        }
+        
+        .msg-card::after {
+            content: '';
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 22px;
+            height: 22px;
+            border-bottom: 3px solid rgba(255, 255, 255, 0.5);
+            border-right: 3px solid rgba(255, 255, 255, 0.5);
+            border-radius: 0 0 4px 0;
+        }
+        
+        .right {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #fff;
+            margin: 0 auto 16px;
+        }
+        
+        .profile {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .hbd-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 22px;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+        
+        .hbd-body {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 14px;
+            line-height: 1.8;
+            text-align: left;
+            margin-bottom: 16px;
+        }
+        
+        .reply-btn {
+            background: linear-gradient(135deg, #f875a0, #e0437b);
+            border: none;
+            border-radius: 50px;
+            padding: 13px 36px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            color: #fff;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto 0;
+            box-shadow: 0 6px 20px rgba(248, 117, 160, 0.5);
+            transition: transform 0.2s;
+            text-decoration: none;
+            width: fit-content;
+        }
+        
+        .reply-btn:hover {
+            transform: translateY(-2px);
+        }
+        /* typewriter cursor */
+        
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background: rgba(255, 255, 255, 0.8);
+            margin-left: 2px;
+            vertical-align: text-bottom;
+            animation: blink 0.7s step-end infinite;
+        }
+        
+        @keyframes blink {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0;
+            }
+        }
+        
+        .reply-btn.hidden {
+            display: none;
+        }
+        /* confetti */
+        
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            opacity: 0;
+            pointer-events: none;
+            animation: confettiFall linear forwards;
+        }
+        
+        @keyframes confettiFall {
+            0% {
+                top: -10px;
+                opacity: 1;
+                transform: rotate(0deg) translateX(0);
+            }
+            100% {
+                top: 100vh;
+                opacity: 0;
+                transform: rotate(720deg) translateX(var(--cx));
+            }
+        }
+        /* sparkles on bg */
+        
+        .star {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: #fff;
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkle ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes twinkle {
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            50% {
+                opacity: 0.8;
+                transform: scale(1.5);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- STARS BG -->
+    <div id="stars"></div>
+
+    <!-- ========== SCREEN 1 ========== -->
+    <div class="screen active" id="screen1">
+        <div class="mountains">
+            <div class="mountain m1"></div>
+            <div class="mountain m2"></div>
+            <div class="mountain m3"></div>
+            <div class="mountain m4"></div>
+            <div class="mountain m5"></div>
+        </div>
+        <div class="card1">
+            <div class="wish-title">Make a Wish 🧚</div>
+            <div class="cake-wrap">
+                <!-- FLAME -->
+                <div class="flame-wrap" id="flameWrap">
+                    <div class="flame" id="flame"></div>
+                    <div class="candle-body"></div>
+                </div>
+                <!-- CAKE SVG -->
+                <svg class="cake-svg" viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+        <!-- top tier -->
+        <rect x="25" y="38" width="70" height="30" rx="8" fill="#f0a0c0"/>
+        <rect x="25" y="38" width="70" height="8" rx="4" fill="#e880ab"/>
+        <!-- dots top tier -->
+        <circle cx="45" cy="55" r="4" fill="#8855cc"/>
+        <circle cx="60" cy="55" r="4" fill="#8855cc"/>
+        <circle cx="75" cy="55" r="4" fill="#8855cc"/>
+        <!-- bottom tier -->
+        <rect x="15" y="68" width="90" height="36" rx="8" fill="#f0a0c0"/>
+        <rect x="15" y="68" width="90" height="9" rx="4" fill="#e880ab"/>
+        <!-- dots bottom tier -->
+        <circle cx="37" cy="85" r="4" fill="#8855cc"/>
+        <circle cx="52" cy="85" r="4" fill="#8855cc"/>
+        <circle cx="67" cy="85" r="4" fill="#8855cc"/>
+        <circle cx="82" cy="85" r="4" fill="#8855cc"/>
+        <!-- bottom -->
+        <rect x="15" y="98" width="90" height="6" rx="3" fill="#e880ab"/>
+      </svg>
+                <!-- poof -->
+                <div class="poof" id="poof"></div>
+            </div>
+            <div class="wish-text">Close your eyes, make a wish,<br>then blow out the candle! 🌬️</div>
+            <button class="blow-btn" id="blowBtn" onclick="blowCandle()">please blow your candle 🕯️</button>
+        </div>
+    </div>
+
+
+
+
+    <!-- ========== SCREEN 2 ========== -->
+    <div class="screen" id="screen2">
+        <div class="mountains">
+            <div class="mountain m1"></div>
+            <div class="mountain m2"></div>
+            <div class="mountain m3"></div>
+            <div class="mountain m4"></div>
+            <div class="mountain m5"></div>
+        </div>
+        <div class="card2">
+            <div class="gif-area">🎉</div>
+            <div class="gif-caption">
+                Your wish has been made! ✨<br> Now let's open your surprise...
+            </div>
+            <button class="next-btn" onclick="goTo(3)">Next 🎁</button>
+        </div>
+    </div>
+
+    <!-- ========== SCREEN 3 ========== -->
+    <div class="screen" id="screen3">
+        <div class="floating-hat" style="top:8%;left:5%;animation-duration:4s;">🎪</div>
+        <div class="floating-hat" style="top:12%;right:8%;animation-duration:5s;font-size:30px;">🎀</div>
+        <div class="floating-hat" style="bottom:15%;left:10%;animation-duration:3.5s;font-size:28px;">🎈</div>
+        <div class="floating-hat" style="bottom:20%;right:5%;animation-duration:4.5s;">🎊</div>
+        <div class="floating-hat" style="top:40%;left:2%;animation-duration:6s;font-size:24px;">⭐</div>
+        <div class="floating-hat" style="top:50%;right:3%;animation-duration:5.5s;font-size:24px;">💫</div>
+
+        <div class="surprise-title">Surprise for You 🎉</div>
+        <span class="gift-emoji">🎁</span>
+        <div class="surprise-sub">Close your eyes, make a wish,<br>and then open the gift! 🥹</div>
+        <button class="open-gift-btn" onclick="goTo(4)">Open Gift 💝</button>
+    </div>
+
+    <!-- ========== SCREEN 4 ========== -->
+    <div class="screen" id="screen4">
+        <div class="floating-hat" style="top:8%;left:5%;animation-duration:4s;">🎪</div>
+        <div class="floating-hat" style="top:12%;right:8%;animation-duration:5s;font-size:30px;">🎀</div>
+        <div class="floating-hat" style="bottom:15%;left:10%;animation-duration:3.5s;font-size:28px;">🎈</div>
+        <div class="floating-hat" style="bottom:20%;right:5%;animation-duration:4.5s;">🎊</div>
+
+        <div class="wish-you-title">I Wish You ✉️</div>
+        <div class="arrows-wrap">
+            <div class="arrow-down"></div>
+            <div class="arrow-down"></div>
+            <div class="arrow-down"></div>
+        </div>
+        <div class="special-text">Something special is waiting for you...</div>
+        <button class="final-btn" onclick="goTo(5)">Next 💌</button>
+    </div>
+
+    <!-- ========== SCREEN 5 ========== -->
+    <div class="screen" id="screen5">
+        <div class="floating-hat" style="top:8%;left:5%;animation-duration:4s;">🎪</div>
+        <div class="floating-hat" style="top:12%;right:8%;animation-duration:5s;font-size:30px;">🎀</div>
+        <div class="floating-hat" style="bottom:15%;left:10%;animation-duration:3.5s;font-size:28px;">🎈</div>
+        <div class="floating-hat" style="bottom:20%;right:5%;animation-duration:4.5s;">🎊</div>
+
+        <div class="msg-title">Special Message for You 💕</div>
+        <span class="envelope-icon">💌</span>
+        <button class="message-btn" onclick="goToFinal()">message 💬</button>
+    </div>
+
+    <!-- ========== SCREEN 6 ========== -->
+    <div class="screen" id="screen6">
+        <div class="floating-hat" style="top:8%;left:5%;animation-duration:4s;">💵</div>
+        <div class="floating-hat" style="top:12%;right:8%;animation-duration:5s;font-size:30px;">🏍️</div>
+        <div class="floating-hat" style="bottom:15%;left:10%;animation-duration:3.5s;font-size:28px;">♍</div>
+        <div class="floating-hat" style="bottom:20%;right:5%;animation-duration:4.5s;">💸</div>
+        <div class="floating-hat" style="top:40%;left:2%;animation-duration:6s;font-size:24px;">🥇</div>
+        <div class="floating-hat" style="top:50%;right:3%;animation-duration:5.5s;font-size:24px;">🩺</div>
+        <div class="msg-card">
+            <div class="right">
+                <img src="xingfu.jpg" class="profile"></div>
+            <div class="hbd-body" id="typedMsg"></div>
+            <a class="reply-btn hidden" id="replyBtn" href="#" target="_blank">Reply Me 💬</a>
+        </div>
+    </div>
+
+    <script>
+        // Create stars
+        (function() {
+            var sc = document.getElementById('stars');
+            for (var i = 0; i < 60; i++) {
+                var s = document.createElement('div');
+                s.className = 'star';
+                s.style.left = Math.random() * 100 + 'vw';
+                s.style.top = Math.random() * 100 + 'vh';
+                s.style.animationDuration = (1.5 + Math.random() * 3) + 's';
+                s.style.animationDelay = (Math.random() * 3) + 's';
+                sc.appendChild(s);
+            }
+        })();
+
+        // Telegram reply button
+        var telegramUser = 'Weneedthemoney';
+        var autoMsg = encodeURIComponent("Hey! I just opened your birthday surprise and it was so beautiful! Thank you so much 🎂💕");
+        document.getElementById('replyBtn').href = 'https://t.me/' + telegramUser + '?text=' + autoMsg;
+
+        // Typewriter
+        var typingSegments = [{
+            text: "Happy Birthday yaw! 🥰",
+            style: "title"
+        }, {
+            text: "\n\n",
+            style: "br"
+        }, {
+            text: "I hope your birthday is filled with all the things that make you smile. 🌟",
+            style: "body"
+        }, {
+            text: "\n\n",
+            style: "br"
+        }, {
+            text: "May you always be given health, peace of heart, and ease in every good plan you make — and may happiness always be by your side 💛",
+            style: "body"
+        }, {
+            text: "\n\n",
+            style: "br"
+        }, {
+            text: "In this new year of yours, may you grow stronger, more patient, and more confident in yourself. Whatever you dream of, may it come true one by one, in the best way possible 🕊️",
+            style: "body"
+        }, {
+            text: "\n\n",
+            style: "br"
+        }, {
+            text: "You deserve all the love and joy in the world. Happy Birthday! 🎂✨",
+            style: "body"
+        }];
+
+        function startTyping() {
+            var el = document.getElementById('typedMsg');
+            if (!el) return;
+            el.innerHTML = '';
+            var replyBtn = document.getElementById('replyBtn');
+            replyBtn.classList.add('hidden');
+
+            // Build spans for each segment
+            var segIndex = 0;
+            var charIndex = 0;
+            var currentSpan = null;
+
+            var cursor = document.createElement('span');
+            cursor.className = 'cursor';
+            el.appendChild(cursor);
+
+            function typeNext() {
+                if (segIndex >= typingSegments.length) {
+                    cursor.remove();
+                    replyBtn.classList.remove('hidden');
+                    return;
+                }
+                var seg = typingSegments[segIndex];
+
+                if (seg.style === 'br') {
+                    el.insertBefore(document.createElement('br'), cursor);
+                    el.insertBefore(document.createElement('br'), cursor);
+                    segIndex++;
+                    charIndex = 0;
+                    currentSpan = null;
+                    setTimeout(typeNext, 150);
+                    return;
+                }
+
+                // Create span for this segment if not yet
+                if (!currentSpan) {
+                    currentSpan = document.createElement('span');
+                    if (seg.style === 'title') {
+                        currentSpan.style.fontFamily = "'Pacifico', cursive";
+                        currentSpan.style.fontSize = "22px";
+                        currentSpan.style.color = "#fff";
+                        currentSpan.style.display = "block";
+                        currentSpan.style.textAlign = "center";
+                        currentSpan.style.marginBottom = "4px";
+                    } else {
+                        currentSpan.style.fontSize = "14px";
+                        currentSpan.style.color = "rgba(255,255,255,0.85)";
+                        currentSpan.style.lineHeight = "1.8";
+                    }
+                    el.insertBefore(currentSpan, cursor);
+                }
+
+                if (charIndex < seg.text.length) {
+                    currentSpan.textContent += seg.text[charIndex];
+                    // scroll card to bottom so user sees new text
+                    var card = el.closest('.msg-card');
+                    if (card) card.scrollTop = card.scrollHeight;
+                    charIndex++;
+                    var ch = seg.text[charIndex - 1];
+                    setTimeout(typeNext, ch === ',' || ch === '.' ? 70 : 30);
+                } else {
+                    segIndex++;
+                    charIndex = 0;
+                    currentSpan = null;
+                    setTimeout(typeNext, 200);
+                }
+            }
+            typeNext();
+        }
+
+        // Screen navigation
+        function goTo(n) {
+            var screens = document.querySelectorAll('.screen');
+            for (var i = 0; i < screens.length; i++) {
+                screens[i].classList.remove('active');
+            }
+            document.getElementById('screen' + n).classList.add('active');
+            if (n === 6) {
+                spawnConfetti();
+                setTimeout(startTyping, 400);
+            }
+        }
+
+        // Blow candle
+        function blowCandle() {
+            var flame = document.getElementById('flame');
+            var flameWrap = document.getElementById('flameWrap');
+            var poof = document.getElementById('poof');
+            var btn = document.getElementById('blowBtn');
+
+            // poof effect
+            poof.classList.add('show');
+            var colors = ['#ffdd00', '#fff', '#c9b4f0', '#f875a0', '#a0e0ff'];
+            for (var i = 0; i < 12; i++) {
+                var sp = document.createElement('span');
+                var angle = (i / 12) * 360;
+                var dist = 30 + Math.random() * 20;
+                var rad = angle * Math.PI / 180;
+                sp.style.setProperty('--tx', Math.cos(rad) * dist + 'px');
+                sp.style.setProperty('--ty', Math.sin(rad) * dist + 'px');
+                sp.style.background = colors[i % colors.length];
+                sp.style.animationDuration = '0.5s';
+                poof.appendChild(sp);
+            }
+
+            flame.classList.add('blown-out');
+            btn.textContent = '✨ Wish made!';
+            btn.style.background = 'linear-gradient(135deg, #a0e0ff, #7bc8f0)';
+
+            setTimeout(function() {
+                goTo(2);
+            }, 1200);
+        }
+
+        function goToFinal() {
+            goTo(6);
+        }
+
+
+        // Confetti
+        function spawnConfetti() {
+            var colors = ['#f875a0', '#ffdd00', '#a78be0', '#7bc8f0', '#ff6b6b', '#a0e080'];
+            for (var i = 0; i < 60; i++) {
+                (function(idx) {
+                    setTimeout(function() {
+                        var c = document.createElement('div');
+                        c.className = 'confetti-piece';
+                        c.style.left = Math.random() * 100 + 'vw';
+                        c.style.background = colors[idx % colors.length];
+                        c.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                        c.style.setProperty('--cx', (Math.random() * 100 - 50) + 'px');
+                        c.style.animationDuration = (2 + Math.random() * 2) + 's';
+                        c.style.animationDelay = '0s';
+                        document.body.appendChild(c);
+                        setTimeout(function() {
+                            c.remove();
+                        }, 4000);
+                    }, idx * 40);
+                })(i);
+            }
+        }
+    </script>
+</body>
+
+</html>
